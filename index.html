@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Context Free Grammar ✨ Bella Lorensa Mangori</title>
+<meta name="claude:search" content="Website pembelajaran interaktif bertema pink pastel tentang Context Free Grammar, hubungannya dengan hierarki Chomsky, pushdown automata, contoh grammar, dan pemanfaatan teori bahasa formal dan automata. Ada simulator derivasi dan mesin stack yang bisa dicoba.">
+<link href="https://fonts.googleapis.com/css2?family=Bagel+Fat+One&family=Fredoka:wght@400;500;600&family=Great+Vibes&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--pink:#FFB3C8;--cream:#FFFBEA;--yellow:#FFF6CC;--green:#E3EFC9;--lilac:#E9E1F5;--blue:#D3E6F6;--peach:#FFDDE5;--ink:#5b4a6e;--bg:#F4FAFD;--card:#ffffffcc;--line:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#ffe3f2;--bg:#2a1630;--card:#3d2347cc;--line:#5a3568;color-scheme:dark}}
+:root[data-theme="dark"]{--ink:#ffe3f2;--bg:#2a1630;--card:#3d2347cc;--line:#5a3568;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:'Fredoka',system-ui,sans-serif;color:var(--ink);background:var(--bg);overflow-x:hidden;line-height:1.55}
+h1,h2{font-family:'Bagel Fat One','Fredoka',sans-serif;font-weight:400;margin:0;line-height:1.05}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;gap:6px;justify-content:center;flex-wrap:wrap;padding:10px;background:var(--lilac);border-radius:0 0 24px 24px}
+nav a{color:#5b4a6e;text-decoration:none;background:#fff9;padding:6px 14px;border-radius:99px;font-weight:500;font-size:.9rem;transition:.2s}
+nav a:hover{background:var(--pink);transform:translateY(-2px) rotate(-2deg)}
+section{max-width:980px;margin:0 auto;padding:52px 18px}
+.hero{min-height:86vh;display:grid;place-items:center;text-align:center;position:relative;background:linear-gradient(160deg,var(--yellow),var(--peach) 45%,var(--pink));margin:0;max-width:none;border-radius:0 0 50% 50%/0 0 60px 60px;overflow:hidden;color:#5b4a6e}
+.hero h1{font-size:clamp(2.4rem,9vw,5.4rem);color:#fff;-webkit-text-stroke:2px #ff9cb9;paint-order:stroke fill;text-shadow:4px 4px 0 #ff9ecb}
+.tag{display:inline-block;background:#fff;color:#e07a9f;padding:4px 16px;border-radius:99px;font-weight:600}
+.id{display:inline-block;margin-top:16px;background:#ffffffd9;border:2px dashed #ff9cb9;border-radius:22px;padding:12px 20px;font-weight:500}
+.carmen{width:min(230px,52vw);mix-blend-mode:multiply;filter:drop-shadow(0 10px 14px #e07a9f55);animation:float 3.5s ease-in-out infinite;cursor:pointer}
+@keyframes float{50%{transform:translateY(-14px) rotate(3deg)}}
+.sp{position:absolute;font-size:2rem;animation:tw 2.5s infinite;pointer-events:none}@keyframes tw{50%{transform:scale(.4) rotate(40deg);opacity:.4}}
+h2{font-size:clamp(1.8rem,6vw,2.8rem);color:#f07fa6;margin-bottom:8px}
+.sub{font-family:'Dancing Script',cursive;font-size:1.6rem;color:#e07a9f}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#ffb4da}:root:not([data-theme="light"]) .sub{color:#f5d1ef}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:18px}
+.card{background:var(--card);border:3px solid var(--line);border-radius:26px;padding:16px;box-shadow:0 8px 0 #9bbbd655;transition:.25s}
+.card:hover{transform:translateY(-5px) rotate(-1deg)}
+.c1{background:var(--yellow);color:#5b4a6e}.c2{background:var(--green);color:#2c5a2a}.c3{background:var(--blue);color:#27406e}.c4{background:var(--lilac);color:#6b2a68}.c5{background:var(--peach);color:#7a3320}
+.card h3{margin:.2em 0;font-size:1.15rem}
+.rv{opacity:0;transform:translateY(30px);transition:.7s}.rv.in{opacity:1;transform:none}
+button{font:inherit;background:#ff9cb9;color:#fff;border:0;border-radius:99px;padding:9px 18px;font-weight:600;cursor:pointer;box-shadow:0 4px 0 #e07a9f;transition:.15s}
+button:active{transform:translateY(4px);box-shadow:none}button.alt{background:var(--blue);color:#27406e;box-shadow:0 4px 0 #8aa9de}
+input{font:inherit;padding:9px 14px;border-radius:99px;border:3px solid var(--pink);width:140px;background:#fff;color:#5b4a6e}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.log{background:var(--cream);color:#5b4a6e;border-radius:18px;padding:12px 16px;min-height:3.2em;margin-top:8px;border:2px dashed var(--pink)}
+.pill{display:inline-block;background:var(--yellow);color:#5b4a6e;border-radius:99px;padding:2px 12px;font-weight:600}
+code,.mono{font-family:ui-monospace,Menlo,monospace;background:#fff9;color:#5b4a6e;padding:1px 8px;border-radius:8px}
+.nest{display:grid;place-items:center;margin:14px 0}
+.nest div{border-radius:26px;padding:14px;cursor:pointer;transition:.25s;border:3px solid #fff;color:#5b4a6e;font-weight:600;font-size:.85rem}
+.nest div.sel{outline:4px solid #f07fa6}
+.n0{background:var(--peach);width:100%}.n1{background:var(--lilac)}.n2{background:var(--yellow)}.n3{background:var(--green)}
+.tape{display:flex;gap:6px;overflow-x:auto;padding:22px 4px 8px}
+.cell{flex:0 0 44px;height:50px;display:grid;place-items:center;font-size:1.4rem;font-weight:600;background:#fff;color:#5b4a6e;border:3px solid var(--pink);border-radius:14px;position:relative;transition:.25s}
+.cell.on{background:var(--pink);transform:translateY(-6px) scale(1.1)}
+.cell.on::before{content:'▼';position:absolute;top:-22px;color:#f07fa6;font-size:.9rem}
+.stack{display:flex;flex-direction:column-reverse;gap:4px;min-height:60px;width:64px}
+.stack .cell{flex:0 0 36px;height:36px;width:64px;font-size:1.1rem}
+.step{opacity:0;transform:translateX(-10px);transition:.4s}.step.show{opacity:1;transform:none}
+.app{cursor:pointer}.app .more{display:none;margin-top:6px;font-size:.92rem}.app.open .more{display:block}
+footer{background:var(--pink);color:#5b4a6e;text-align:center;padding:34px 18px;border-radius:50px 50px 0 0;margin-top:26px}
+
+body{background:linear-gradient(180deg,#FDF9E3,#EAF5FB 35%,#FDF9E3 70%,#EAF5FB)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body{background:#1f2438}}
+:root[data-theme="dark"] body{background:#1f2438}
+nav{background:#ffffffb8;backdrop-filter:blur(8px);border:3px solid #fff;border-top:0}
+nav a{background:#EAF5FB}nav a:hover{background:var(--pink);color:#fff}
+.hero{display:grid;place-items:center;min-height:92vh;padding:40px 14px 90px;background:radial-gradient(circle at 12% 18%,#e9e1f5 0 90px,transparent 91px),radial-gradient(circle at 92% 14%,#ffd9e4 0 110px,transparent 111px),radial-gradient(circle at 94% 72%,#dfeec6 0 120px,transparent 121px),radial-gradient(circle at 6% 78%,#e1e8f6 0 100px,transparent 101px),#fdf9e3;border-radius:0;position:relative;overflow:hidden;max-width:none;margin:0}
+.hero::after{content:'';position:absolute;left:-10%;right:-10%;bottom:-40px;height:150px;background:radial-gradient(ellipse at 50% 100%,#cfe4f4 0,#e6f2fa 55%,transparent 72%)}
+.panel{position:relative;z-index:2;width:min(720px,92vw);padding:50px 16px 26px;background:linear-gradient(#eef7fc,#dcebf7);border:5px solid #fff;border-radius:26px;box-shadow:0 14px 40px #9bbbd633;text-align:center}
+.ptag{position:absolute;background:#fff;color:#8fa3dc;font-weight:600;border-radius:99px;padding:4px 16px;box-shadow:0 3px 8px #9bbbd633;font-size:clamp(.75rem,2.6vw,1rem)}
+.t1{left:-3%;top:8%}.t2{right:-4%;top:34%}.t3{left:-3%;bottom:34%}.t4{right:8%;top:-3%}
+.bdg{position:absolute;width:clamp(44px,9vw,70px);aspect-ratio:1;border-radius:50%;background:#fff;display:grid;place-items:center;font-size:clamp(1.3rem,4vw,2.2rem);box-shadow:0 3px 8px #9bbbd633;animation:float 4s ease-in-out infinite}
+.b1{left:-5%;top:38%}.b2{right:-3%;top:10%}.b3{left:46%;bottom:-6%}.b4{right:12%;bottom:-5%}
+.ttl{filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(0 8px 10px #9bbbd666);line-height:.95;margin:4px 0 10px}
+.ttl .s{display:block;white-space:nowrap;font-family:'Great Vibes',cursive;font-size:clamp(3.4rem,15vw,8rem);background:linear-gradient(#ff9fbd,#ffc6d7 60%,#ff9fbd);-webkit-background-clip:text;background-clip:text;color:transparent;padding:0 .25em}
+.ttl .g{display:block;font-weight:700;font-size:clamp(2.6rem,12vw,6rem);background:linear-gradient(#c7dc95,#8fae52);-webkit-background-clip:text;background-clip:text;color:transparent;margin-top:-.2em;letter-spacing:-.02em}
+.carmen{width:min(150px,38vw);mix-blend-mode:normal;border:5px solid #fff;border-radius:24px;box-shadow:0 8px 18px #9bbbd666;transform:rotate(-3deg)}
+.idp{display:inline-block;margin-top:12px;background:#fffc;border-radius:99px;padding:8px 20px;font-weight:500;color:#6f7fa8;font-size:.95rem}
+.star{position:absolute;z-index:1;color:#fff;animation:tw 2.4s infinite;text-shadow:0 0 12px #bcd3f9}
+.sub{display:inline-block;background:#fff;color:#e07a9f;border-radius:99px;padding:2px 16px;font-family:'Fredoka',sans-serif;font-size:1rem;font-weight:600;box-shadow:0 3px 8px #9bbbd633}
+h2{color:#f48fb1;-webkit-text-stroke:6px #fff;paint-order:stroke fill;filter:drop-shadow(0 4px 6px #9bbbd655);margin-top:8px}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) h2{color:#ffb3c8;-webkit-text-stroke:6px #1f2438}}
+.gv{font-family:'Great Vibes',cursive;font-size:2.4rem;color:#fff;text-shadow:0 2px 8px #9bbbd6}
+footer{background:linear-gradient(#cfe4f4,#dcebf7);color:#5b4a6e;border-radius:50px 50px 0 0}
+</style>
+</head>
+<body>
+<nav><a href="#apa">What</a><a href="#why">Why</a><a href="#how">How</a><a href="#mesin">Mesin (PDA)</a><a href="#contoh">Contoh</a><a href="#manfaat">Pemanfaatan TBO</a></nav>
+
+<header class="hero">
+<span class="star" style="left:6%;top:10%;font-size:2rem">✦</span><span class="star" style="right:8%;top:22%;font-size:1.4rem;animation-delay:.8s">✦</span><span class="star" style="left:14%;bottom:20%;font-size:1.6rem;animation-delay:1.4s">✦</span><span class="star" style="right:16%;bottom:14%;font-size:2.2rem;animation-delay:.4s">✦</span>
+<div class="panel">
+<span class="ptag t1">#cfg</span><span class="ptag t2">#chomsky</span><span class="ptag t3">#pda</span><span class="ptag t4">#tbo</span>
+<span class="bdg b1">🩷</span><span class="bdg b2">🩷</span><span class="bdg b3">🍀</span><span class="bdg b4">🌸</span>
+<div class="ttl"><span class="s">Context Free</span><span class="g">Grammar</span></div>
+<div><img class="carmen" id="carmen" alt="Carmen" src="data:image/jpeg;base64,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"></div>
+<div class="idp">D121251110 · <b>Bella Lorensa Mangori</b> · Teori Bahasa dan Otomata · Kelas B</div>
+</div>
+</header>
+
+<section id="apa" class="rv">
+<div class="sub">#what · CFG</div>
+<h2>Apa itu CFG?</h2>
+<p><b>Context Free Grammar (CFG)</b> adalah tata bahasa formal yang aturan produksinya berbentuk <code>A → α</code>: satu simbol non-terminal di kiri, dan di kanan boleh berupa rangkaian terminal dan non-terminal. Disebut <i>context-free</i> karena <code>A</code> bisa diganti tanpa peduli simbol di sekitarnya. Bahasa yang dihasilkan disebut <b>Context Free Language (CFL)</b>.</p>
+<div class="card c4"><h3>Definisi formal: G = (V, Σ, R, S)</h3>V = non-terminal · Σ = terminal · R = aturan produksi · S = simbol awal</div>
+<h3 style="margin-top:26px">Relasi dengan klasifikasi Chomsky <small>(klik tingkatannya)</small></h3>
+<div class="nest" id="nest"><div class="n0" data-i="0">Tipe-0 · Unrestricted<div class="n1" data-i="1" style="margin-top:8px">Tipe-1 · Context Sensitive<div class="n2" data-i="2" style="margin-top:8px">Tipe-2 · Context Free ⭐<div class="n3" data-i="3" style="margin-top:8px">Tipe-3 · Regular</div></div></div></div></div>
+<div class="card" id="chd" style="background:var(--yellow);color:#5b4a6e"></div>
+</section>
+
+<section id="why" class="rv">
+<div class="sub">#why</div><h2>Kenapa CFG penting?</h2>
+<div class="grid">
+<div class="card c1"><h3>🚧 Regular tidak cukup</h3>Bahasa seperti <code>aⁿbⁿ</code> dan kurung seimbang tidak bisa dikenali DFA karena butuh “menghitung”. CFG bisa.</div>
+<div class="card c2"><h3>💻 Sintaks bahasa pemrograman</h3>Compiler memakai CFG untuk mengecek struktur kode (if, loop, ekspresi).</div>
+<div class="card c3"><h3>🪆 Struktur bersarang</h3>Ekspresi matematika, HTML/XML, dan JSON bersifat rekursif, cocok dijelaskan CFG.</div>
+<div class="card c5"><h3>🗣️ Bahasa alami</h3>Dasar awal parsing kalimat di NLP: kalimat → subjek + predikat.</div>
+</div>
+</section>
+
+<section id="how" class="rv">
+<div class="sub">#how</div><h2>Bagaimana CFG bekerja?</h2>
+<p>Mulai dari simbol awal <code>S</code>, lalu ganti non-terminal memakai aturan sampai hanya terminal tersisa. Proses ini disebut <b>derivasi</b>. Coba grammar <code>S → aSb | ε</code> yang menghasilkan <code>aⁿbⁿ</code>:</p>
+<div class="card c4">
+<div class="row">Nilai n: <input id="dn" type="number" min="1" max="5" value="3" style="width:80px"><button id="dgo">Mulai</button><button id="dst">Langkah ▶</button></div>
+<div id="dlist" style="margin-top:10px"></div>
+</div>
+<p style="margin-bottom:0"><b>Pohon penurunan (parse tree)</b> menunjukkan urutan penggantian tersebut sebagai struktur. Grammar yang punya dua pohon untuk string yang sama disebut <b>ambigu</b>.</p>
+</section>
+
+<section id="mesin" class="rv">
+<div class="sub">#mesin_logic</div><h2>Mesin: Pushdown Automata</h2>
+<p><b>What:</b> mesin pengenal CFL adalah <b>Pushdown Automata (PDA)</b>, yaitu NFA yang ditambah <b>stack</b> sebagai memori. <b>How:</b> baca simbol, lalu <i>push</i> atau <i>pop</i> stack. Mesin di bawah mengenali <code>aⁿbⁿ</code>: tiap <code>a</code> di-push, tiap <code>b</code> mem-pop satu <code>a</code>. Diterima jika input habis dan stack kosong.</p>
+<div class="card c3">
+<div class="row">Input: <input id="pin" value="aabb" maxlength="10"><button id="pld">Muat</button><button id="pst">Langkah ▶</button><button class="alt" id="prn">Jalankan ⏩</button></div>
+<div class="row" style="align-items:flex-end;margin-top:6px"><div class="tape" id="ptape" style="flex:1"></div><div><div style="text-align:center;font-size:.8rem">stack</div><div class="stack" id="pstk"></div></div></div>
+<div>State: <span class="pill" id="pq">q0</span></div>
+<div class="log" id="plog"></div>
+</div>
+</section>
+
+<section id="contoh" class="rv">
+<div class="sub">#examples</div><h2>Contoh grammar</h2>
+<div class="grid">
+<div class="card c1"><h3>aⁿbⁿ</h3><code>S → aSb | ε</code><br>Valid: ab, aabb<br>Tidak: aab, ba</div>
+<div class="card c2"><h3>Kurung seimbang</h3><code>S → (S)S | ε</code><br>Valid: (), (()), ()()<br>Tidak: (()</div>
+<div class="card c3"><h3>Palindrom a,b</h3><code>S → aSa | bSb | a | b | ε</code><br>Valid: abba, aba<br>Tidak: ab</div>
+<div class="card c5"><h3>Ekspresi aritmatika</h3><code>E → E+T | T<br>T → T*F | F<br>F → (E) | id</code><br>Valid: id+id*id</div>
+</div>
+</section>
+
+<section id="manfaat" class="rv">
+<div class="sub">#pemanfaatan_TBO</div><h2>Teori Bahasa Formal &amp; Automata di dunia nyata</h2>
+<p>Klik kartu untuk melihat detailnya 👇</p>
+<div class="grid" id="apps"></div>
+</section>
+
+<footer>
+<div class="gv">terima kasih! 🌸</div>
+<b>Bella Lorensa Mangori</b> · D121251110<br>Teori Bahasa dan Otomata · Kelas B
+<div style="margin-top:12px"><button id="th">🌙 / ☀️ Ganti tema</button></div>
+</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+const io=new IntersectionObserver(e=>e.forEach(x=>x.isIntersecting&&x.target.classList.add('in')),{threshold:.08});
+document.querySelectorAll('.rv').forEach(e=>io.observe(e));
+$('#th').onclick=()=>{const r=document.documentElement;r.dataset.theme=getComputedStyle(r).colorScheme==='dark'?'light':'dark'};
+$('#carmen').onclick=()=>{for(let i=0;i<14;i++){const s=document.createElement('span');s.className='sp';s.textContent=['🌸','✨','💖','🦈'][i%4];s.style.cssText=`left:${40+Math.random()*20}%;top:${40+Math.random()*20}%;position:fixed;transition:1.2s;z-index:20`;document.body.appendChild(s);requestAnimationFrame(()=>{s.style.transform=`translate(${(Math.random()-.5)*400}px,${(Math.random()-.5)*400}px)`;s.style.opacity=0});setTimeout(()=>s.remove(),1300)}};
+// Chomsky
+const CH=[['Tipe-0 · Unrestricted','α → β (α tidak boleh kosong)','Turing Machine','Bahasa recursively enumerable'],['Tipe-1 · Context Sensitive','αAβ → αγβ','Linear Bounded Automata','aⁿbⁿcⁿ'],['Tipe-2 · Context Free','A → α (satu non-terminal di kiri)','Pushdown Automata (PDA)','aⁿbⁿ, kurung seimbang'],['Tipe-3 · Regular','A → aB | a','Finite Automata (DFA/NFA)','a*b*, regex sederhana']];
+function ch(i){document.querySelectorAll('#nest div').forEach(d=>d.classList.toggle('sel',+d.dataset.i===i));const c=CH[i];$('#chd').innerHTML=`<b>${c[0]}</b><br>Bentuk aturan: <code>${c[1]}</code><br>Mesin pengenal: <b>${c[2]}</b><br>Contoh: ${c[3]}<br><small>${i===2?'⭐ CFG berada di sini: lebih kuat dari Regular, tetapi di bawah Context Sensitive. Setiap bahasa regular pasti context free.':'Setiap tingkat berada di dalam tingkat di atasnya.'}</small>`}
+document.querySelectorAll('#nest div').forEach(d=>d.onclick=e=>{e.stopPropagation();ch(+d.dataset.i)});ch(2);
+// derivasi
+let dl=[],dk=0;
+function dgo(){let n=Math.max(1,Math.min(5,+$('#dn').value||3)),s='S';dl=[['S','Mulai dari simbol awal']];for(let i=1;i<=n;i++){s=s.replace('S','aSb');dl.push([s,'Pakai S → aSb'])}s=s.replace('S','');dl.push([s,'Pakai S → ε. Selesai! ✅']);dk=1;draw()}
+function draw(){$('#dlist').innerHTML=dl.slice(0,dk).map((x,i)=>`<div class="step show" style="margin:4px 0">${i?'⇒ ':''}<span class="mono">${x[0]||'ε'}</span> <small>${x[1]}</small></div>`).join('')}
+$('#dgo').onclick=dgo;$('#dst').onclick=()=>{if(!dl.length)return dgo();if(dk<dl.length)dk++;draw()};dgo();
+// PDA
+let pi,pst,pq,pdone,ptm;
+function pl(){clearInterval(ptm);const v=$('#pin').value.replace(/[^ab]/g,'');$('#pin').value=v;pi=0;pst=['$'];pq='q0';pdone=false;$('#plog').textContent='Siap. Stack berisi $ (dasar stack).';pd()}
+function pd(){const v=$('#pin').value;$('#ptape').innerHTML=(v.split('').map((c,i)=>`<div class="cell${i===pi?' on':''}">${c}</div>`).join('')+`<div class="cell${pi>=v.length?' on':''}">_</div>`);$('#pstk').innerHTML=pst.map(c=>`<div class="cell">${c}</div>`).join('');$('#pq').textContent=pq}
+function ps(){if(pdone)return false;const v=$('#pin').value;let m;
+if(pi>=v.length){pdone=true;if(pst.length===1){pq='accept';m='Input habis dan stack kosong → ACCEPT ✅'}else{pq='reject';m='Input habis tapi stack masih ada isi → REJECT ❌'}}
+else{const c=v[pi],top=pst[pst.length-1];
+if(c==='a'&&pq==='q0'){pst.push('a');pi++;m='Baca a → push a ke stack'}
+else if(c==='b'&&top==='a'){pst.pop();pq='q1';pi++;m='Baca b → pop satu a dari stack'}
+else{pdone=true;pq='reject';m=c==='a'?'Ada a setelah b → REJECT ❌':'Baca b tapi stack kosong → REJECT ❌'}}
+$('#plog').textContent=m;pd();return !pdone}
+$('#pld').onclick=pl;$('#pst').onclick=ps;$('#prn').onclick=()=>{pl();ptm=setInterval(()=>{if(!ps())clearInterval(ptm)},700)};pl();
+// aplikasi
+const AP=[['💻','Compiler &amp; Interpreter','c1','Lexer memakai regex/DFA untuk memecah kode jadi token, lalu parser memakai CFG (PDA) untuk menyusun struktur program. Contoh: GCC, Python, JavaScript.'],['🔎','Regex &amp; pencarian teks','c2','Regular expression (otomata hingga) dipakai di grep, find and replace, dan validasi email atau nomor telepon pada form.'],['🤖','NLP &amp; chatbot','c3','Parsing kalimat dengan tata bahasa untuk memahami struktur: subjek, predikat, objek. Dasar sistem asisten suara.'],['🧾','Parser data (HTML, XML, JSON)','c4','Browser dan aplikasi memakai CFG untuk memeriksa tag atau kurung bersarang sebelum menampilkan atau memproses data.'],['🎮','Game &amp; AI','c5','Finite State Machine mengatur perilaku NPC (patroli, mengejar, menyerang) dan alur menu game.'],['🔐','Keamanan siber','c1','Deteksi pola serangan (IDS), validasi input untuk mencegah injection, dan fuzzing berbasis grammar untuk menguji program.'],['🧬','Bioinformatika','c2','Pola DNA dicari dengan regex, struktur sekunder RNA dimodelkan dengan grammar context free.'],['🛠️','Verifikasi software &amp; hardware','c3','Model checking memakai otomata untuk membuktikan sistem (protokol, rangkaian digital) bebas dari kondisi buntu atau error.']];
+$('#apps').innerHTML=AP.map(a=>`<div class="card app ${a[2]}"><h3>${a[0]} ${a[1]}</h3><small>klik untuk detail</small><div class="more">${a[3]}</div></div>`).join('');
+document.querySelectorAll('.app').forEach(c=>c.onclick=()=>c.classList.toggle('open'));
+</script>
+</body>
+</html>
